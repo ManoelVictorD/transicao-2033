@@ -94,3 +94,5 @@ ameaça completo em [THREAT-MODEL.md](THREAT-MODEL.md); como reportar uma falha 
 ## Licença
 
 MIT — veja [LICENSE](LICENSE).
+
+- **Canary token (A49):** tripwire de detecção — https://canarytokens.com/about/5a8ef4eowm4ohcsg7rr0ogq93/submit.aspx — se alguém acessar essa URL, um alerta vai para o e-mail de monitoramento do mantenedor.

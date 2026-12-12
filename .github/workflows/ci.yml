@@ -56,6 +56,26 @@ jobs:
       - name: Build (Vite)
         run: npm run build
 
+  fuzz:
+    name: Fuzzing (A46)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Setup Node.js 24.24.0
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24.24.0
+          cache: npm
+      - name: Instalar dependências
+        run: npm ci
+      - name: Fuzzing das funções puras (2000 iterações, seed fixo)
+        run: npm run fuzz
+
   audit:
     name: Auditoria de dependências
     runs-on: ubuntu-latest

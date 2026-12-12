@@ -69,8 +69,8 @@ OWASP ZAP baseline contra a URL ao vivo, agendado e após deploy; falha em findi
 
 ### 4.8 Canary de detecção (A49)
 URL canary (tipo web, nunca credencial) plantada no README e neste documento como
-tripwire: se alguém sondar o repositório, o alerta chega ao e-mail do mantenedor. A URL
-nunca é acessada pelo mantenedor nem pelo CI.
+tripwire (12/12/2026): https://canarytokens.com/about/5a8ef4eowm4ohcsg7rr0ogq93/submit.aspx — se alguém sondar o repositório, o alerta chega ao e-mail
+do mantenedor. A URL nunca é acessada pelo mantenedor nem pelo CI.
 
 ## 5. Mapa OWASP Top 10:2025 (A30)
 
