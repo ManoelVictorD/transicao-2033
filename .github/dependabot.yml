@@ -1,0 +1,13 @@
+# Dependabot — atualizações automáticas de segurança (npm + GitHub Actions).
+# Os PRs do Dependabot NÃO são mergeados automaticamente (decisão do Manoel):
+# cada PR é revisado e mergeado manualmente.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly

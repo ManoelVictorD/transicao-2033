@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+/*
+ * Identidade do Transição 2033 — "guia fiscal em papel":
+ * marfim de formulário, tinta violeta de carimbo, coral de alerta,
+ * verde de crédito aprovado. Nada de navy/teal/âmbar (marca Armadaine)
+ * nem da paleta de outro projeto do programa.
+ */
+@theme {
+  --color-papel-50: #fbf7ec;
+  --color-papel-100: #f6f0e2;
+  --color-papel-200: #ece1c8;
+  --color-papel-300: #ddcb9f;
+  --color-tinta-950: #1d0e38;
+  --color-tinta-900: #241243;
+  --color-tinta-800: #2a1454;
+  --color-violeta-700: #4c2a85;
+  --color-violeta-600: #5f3aa3;
+  --color-violeta-100: #e6def5;
+  --color-coral-700: #b23a14;
+  --color-coral-600: #d9481c;
+  --color-coral-100: #fbe3d9;
+  --color-verde-700: #256b41;
+  --color-verde-600: #2f7d4f;
+  --color-verde-100: #dcefe2;
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --font-sans: "Inter Variable", "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, monospace;
+}
+
+html {
+  background-color: #f6f0e2;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #f6f0e2;
+  color: #241243;
+}
+
+/* Linhas pautadas de formulário fiscal no fundo do cabeçalho. */
+.pautado {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 27px,
+    rgba(246, 240, 226, 0.14) 27px,
+    rgba(246, 240, 226, 0.14) 28px
+  );
+}
+
+/* Carimbo: selo rotacionado com borda dupla. */
+.carimbo {
+  border: 3px double currentColor;
+  border-radius: 0.375rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transform: rotate(-4deg);
+}
+
+input[type="range"] {
+  accent-color: #4c2a85;
+}
+
+:focus-visible {
+  outline: 3px solid #d9481c;
+  outline-offset: 2px;
+}

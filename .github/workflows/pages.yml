@@ -1,0 +1,89 @@
+# Deploy GitHub Pages — build do jogo estático e publicação (transicao-2033).
+#
+# Todas as Actions de terceiros são fixadas por SHA (baseline A17).
+# SHAs verificados na API do GitHub em 2026-12-08:
+#   deploy-pages v5.0.1: 368f82528645a54fb793d4d04e342629a3f51346
+#   upload-pages-artifact v5.0.0: fc324d3547104276b827a68afc52ff2a11cc49c9
+#   configure-pages v6.0.0: 45bfe0192ca1faeb007ade9deae92b16b8254a0d
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Permissões mínimas por job (zizmor: excessive-permissions quando as
+# escritas ficam no nível do workflow).
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    # configure-pages com enablement: true CRIA o site quando ele não
+    # existe — e criar o site exige `pages: write` + `id-token: write`
+    # neste job (o token do workflow só tem `contents: read`). Sem essas
+    # permissões o passo falha com "Resource not accessible by
+    # integration" (foi o que derrubou o primeiro deploy).
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js 24.24.0
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24.24.0 # patch de segurança vigente (baseline A32)
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Testes
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+      - name: Configurar Pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+        with:
+          # Habilita o Pages automaticamente no repo (o site ainda não
+          # existia — sem isso o passo falha com "Get Pages site failed").
+          enablement: true
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: dist
+          # include-hidden-files é OBRIGATÓRIO aqui: o padrão (false) faz o
+          # tar excluir `.[^/]*` — sem ele, o `.nojekyll` e o
+          # `.well-known/security.txt` (A50) nunca chegam ao Pages e o
+          # security.txt fica 404 mesmo com o arquivo no build (foi o que
+          # aconteceu no primeiro deploy: artifact sem os dotfiles).
+          include-hidden-files: true
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy para GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
