@@ -179,6 +179,9 @@ export function fornecedorPorId(id: string): Fornecedor {
   return fornecedor;
 }
 
+/** Teto da importação colada, conferido ANTES do JSON.parse (A20). */
+export const MAX_IMPORTACAO_CARACTERES = 100_000;
+
 /** Valida um conjunto de dados vindo da interface/importação. Fail-closed. */
 export function validarDados(valor: unknown): DadosReforma | null {
   if (typeof valor !== 'object' || valor === null) return null;

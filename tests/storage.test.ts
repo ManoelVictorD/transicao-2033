@@ -50,14 +50,32 @@ describe('recordes locais', () => {
     expect(recordes[0]?.nome).toBe('Válida');
   });
 
-  it('sem armazenamento, devolve lista vazia e não quebra', () => {
+  it('sem armazenamento, devolve lista vazia e avisa que não persistiu', () => {
     expect(carregarRecordes(null)).toEqual([]);
-    expect(salvarRecorde(null, RECORDE)).toEqual([RECORDE]);
+    const resultado = salvarRecorde(null, RECORDE);
+    expect(resultado.recordes).toEqual([RECORDE]);
+    expect(resultado.persistido).toBe(false);
   });
 
   it('rejeita recorde inválido ao salvar', () => {
     const storage = storageFalso();
     const resultado = salvarRecorde(storage, { ...RECORDE, pontos: -5 });
-    expect(resultado).toEqual([]);
+    expect(resultado.recordes).toEqual([]);
+    expect(resultado.persistido).toBe(false);
+  });
+
+  it('falha de escrita (cota/modo privado) avisa persistido=false', () => {
+    const storage = {
+      getItem: () => null,
+      setItem: () => { throw new Error('QuotaExceededError'); },
+    };
+    const resultado = salvarRecorde(storage, RECORDE);
+    expect(resultado.persistido).toBe(false);
+    expect(resultado.recordes).toEqual([RECORDE]);
+  });
+
+  it('escrita que funciona confirma persistido=true', () => {
+    const storage = storageFalso();
+    expect(salvarRecorde(storage, RECORDE).persistido).toBe(true);
   });
 });

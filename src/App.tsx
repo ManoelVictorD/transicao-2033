@@ -6,6 +6,7 @@ import {
   PERFIS,
   perfilPorId,
   validarDados,
+  MAX_IMPORTACAO_CARACTERES,
   type DadosReforma,
   type PerfilId,
 } from './lib/dados';
@@ -77,6 +78,7 @@ export default function App() {
   const [recordes, setRecordes] = useState<Recorde[]>(() => carregarRecordes(armazenamentoLocal()));
   const [nomeRecorde, setNomeRecorde] = useState('');
   const [recordeSalvo, setRecordeSalvo] = useState(false);
+  const [recordeNaoPersistiu, setRecordeNaoPersistiu] = useState(false);
   const [importacao, setImportacao] = useState('');
   const [mensagemDados, setMensagemDados] = useState('');
 
@@ -98,6 +100,7 @@ export default function App() {
     setDecisoes(DECISOES_INICIAIS);
     setUltimo(null);
     setRecordeSalvo(false);
+    setRecordeNaoPersistiu(false);
     setNomeRecorde('');
     setAba('jogar');
   }
@@ -112,16 +115,17 @@ export default function App() {
   function salvarMeuRecorde() {
     if (!estado || !pontuacao) return;
     const nome = nomeRecorde.trim() || 'Empresa sem nome';
-    setRecordes(
-      salvarRecorde(armazenamentoLocal(), {
-        nome,
-        perfilId: estado.perfilId,
-        pontos: pontuacao.total,
-        classificacao: pontuacao.classificacao,
-        dataIso: new Date().toISOString(),
-      }),
-    );
-    setRecordeSalvo(true);
+    const resultado = salvarRecorde(armazenamentoLocal(), {
+      nome,
+      perfilId: estado.perfilId,
+      pontos: pontuacao.total,
+      classificacao: pontuacao.classificacao,
+      dataIso: new Date().toISOString(),
+    });
+    setRecordes(resultado.recordes);
+    // Só marca "salvo" se persistiu de verdade; senão avisa na tela.
+    setRecordeSalvo(resultado.persistido);
+    setRecordeNaoPersistiu(!resultado.persistido);
   }
 
   function editarAliquota(ano: number, campo: 'cbsPct' | 'ibsPct', valor: string) {
@@ -142,6 +146,11 @@ export default function App() {
   }
 
   function importarDados() {
+    // Teto ANTES do parse: colar dezenas de MB não congela a aba.
+    if (importacao.length > MAX_IMPORTACAO_CARACTERES) {
+      setMensagemDados('Texto grande demais para importar (máximo de 100 mil caracteres). Nada foi alterado.');
+      return;
+    }
     try {
       const parsed: unknown = JSON.parse(importacao);
       const validado = validarDados(parsed);
@@ -567,6 +576,13 @@ export default function App() {
                     Recorde salvo neste aparelho — veja na aba Recordes.
                   </p>
                 )}
+                {recordeNaoPersistiu && (
+                  <p className="mt-3 font-semibold text-coral-600" role="alert">
+                    Não foi possível gravar o recorde neste aparelho (armazenamento
+                    indisponível, modo privado ou cheio). Ele aparece agora, mas some
+                    ao recarregar a página.
+                  </p>
+                )}
                 <button
                   type="button"
                   onClick={() => setEstado(null)}
@@ -716,9 +732,10 @@ export default function App() {
                 <textarea
                   aria-label="Cole o JSON dos dados para importar"
                   value={importacao}
+                  maxLength={MAX_IMPORTACAO_CARACTERES}
                   onChange={(e) => setImportacao(e.target.value)}
                   rows={10}
-                  placeholder='Cole aqui um JSON no mesmo formato (anos 2027–2033, alíquotas de 0 a 60%).'
+                  placeholder='Cole aqui um JSON no mesmo formato (anos 2027–2033, alíquotas de 0 a 60%, até 100 mil caracteres).'
                   className="mt-2 w-full rounded-lg border-2 border-papel-300 p-3 font-mono text-xs"
                 />
                 <div className="mt-3 flex flex-wrap gap-2">

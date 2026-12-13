@@ -51,22 +51,31 @@ export function carregarRecordes(storage: Pick<Storage, 'getItem'> | null): Reco
   }
 }
 
+export interface ResultadoSalvarRecorde {
+  recordes: Recorde[];
+  /** false = NÃO persistiu (sem armazenamento, modo privado, cota cheia
+   * ou recorde inválido): a interface avisa em vez de marcar "salvo". */
+  persistido: boolean;
+}
+
 export function salvarRecorde(
   storage: Pick<Storage, 'getItem' | 'setItem'> | null,
   recorde: Recorde,
-): Recorde[] {
+): ResultadoSalvarRecorde {
   const atuais = carregarRecordes(storage);
   const validado = validarRecorde(recorde);
-  if (!validado) return atuais;
+  if (!validado) return { recordes: atuais, persistido: false };
   const proximos = [...atuais, validado]
     .sort((a, b) => b.pontos - a.pontos)
     .slice(0, MAX_RECORDES);
+  if (!storage) return { recordes: proximos, persistido: false };
   try {
-    storage?.setItem(CHAVE, JSON.stringify(proximos));
+    storage.setItem(CHAVE, JSON.stringify(proximos));
   } catch {
-    // Armazenamento indisponível (modo privado, cota): o jogo segue sem recorde.
+    // Armazenamento indisponível (modo privado, cota): avisa quem chamou.
+    return { recordes: proximos, persistido: false };
   }
-  return proximos;
+  return { recordes: proximos, persistido: true };
 }
 
 export function armazenamentoLocal(): Storage | null {

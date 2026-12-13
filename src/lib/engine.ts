@@ -62,7 +62,7 @@ export interface Estado {
   conformidade: number; // 0..100
   /** Multiplicador permanente da receita-base (investimentos/eventos). */
   receitaFator: number;
-  /** Nível de investimento acumulado (cada um +2% de receita-base). */
+  /** Nível de investimento acumulado (cada um +4% de receita-base). */
   investimentos: number;
   retiradasCentavos: number;
   lucroAcumuladoCentavos: number;

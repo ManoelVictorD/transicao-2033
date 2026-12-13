@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DADOS_PADRAO, FORNECEDORES, PERFIS, validarDados } from '../src/lib/dados';
+import { DADOS_PADRAO, FORNECEDORES, MAX_IMPORTACAO_CARACTERES, PERFIS, validarDados } from '../src/lib/dados';
 import { EVENTOS } from '../src/lib/eventos';
 
 describe('dados versionados da reforma', () => {
@@ -8,6 +8,11 @@ describe('dados versionados da reforma', () => {
     expect(DADOS_PADRAO.anos[0]?.cbsPct).toBe(11.2);
     expect(DADOS_PADRAO.anos[0]?.ibsPct).toBe(0.1);
     expect(DADOS_PADRAO.anos.map((a) => a.legadoFator)).toEqual([1, 1, 0.9, 0.8, 0.7, 0.6, 0]);
+  });
+
+  it('teto de importação cobre o JSON exportado com folga', () => {
+    const exportado = JSON.stringify(DADOS_PADRAO, null, 2);
+    expect(exportado.length).toBeLessThan(MAX_IMPORTACAO_CARACTERES);
   });
 
   it('tem versão, data e fonte declaradas', () => {
