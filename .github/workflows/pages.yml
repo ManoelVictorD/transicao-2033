@@ -25,6 +25,7 @@ jobs:
   build:
     name: Build
     runs-on: ubuntu-latest
+    timeout-minutes: 15 # CG-010: todo job tem timeout
     # configure-pages com enablement: true CRIA o site quando ele não
     # existe — e criar o site exige `pages: write` + `id-token: write`
     # neste job (o token do workflow só tem `contents: read`). Sem essas
@@ -77,6 +78,7 @@ jobs:
     name: Deploy
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 15 # CG-010: todo job tem timeout
     permissions:
       pages: write
       id-token: write
