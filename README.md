@@ -56,7 +56,7 @@ Requer Node.js 24.24.0 ou mais novo (patch de segurança vigente).
 ```bash
 npm ci
 npm run dev      # desenvolvimento
-npm test         # testes (Vitest)
+npm test         # 61 testes (Vitest; contagem estática 14/12/2026)
 npm run lint     # ESLint
 npm run build    # build de produção (dist/)
 ```
@@ -96,3 +96,6 @@ ameaça completo em [THREAT-MODEL.md](THREAT-MODEL.md); como reportar uma falha 
 MIT — veja [LICENSE](LICENSE).
 
 - **Canary token (A49):** tripwire de detecção — https://canarytokens.com/about/5a8ef4eowm4ohcsg7rr0ogq93/submit.aspx — se alguém acessar essa URL, um alerta vai para o e-mail de monitoramento do mantenedor.
+
+
+Matriz de camadas de testes (baseline A65): [docs/MATRIZ-TESTES.md](docs/MATRIZ-TESTES.md).
