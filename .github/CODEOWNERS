@@ -1,2 +1,6 @@
 # CODEOWNERS — quem aprova mudanças nos workflows (baseline A18).
 /.github/workflows/ @ManoelVictorD
+/.claude/ @ManoelVictorD
+/.gemini/ @ManoelVictorD
+/.cursor/ @ManoelVictorD
+/.vscode/ @ManoelVictorD
