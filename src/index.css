@@ -66,3 +66,11 @@ input[type="range"] {
   outline: 3px solid #d9481c;
   outline-offset: 2px;
 }
+
+/* Personalidade onda 3 (16/12/2026): ponte da transição — direção própria, fora do esqueleto repetido. */
+body{background-image:repeating-linear-gradient(180deg,transparent 0 27px,#5b21b618 27px 28px)}
+h1,h2{font-family:Georgia,'Times New Roman',serif;letter-spacing:-.02em}
+section,article,.card,.cartao{border-radius:8px}
+button,.botao{border-radius:8px}
+header{border-bottom:4px solid #5b21b6}
+table{display:block;max-width:100%;overflow-x:auto}
