@@ -8,7 +8,7 @@ export default defineConfig({
       provider: 'v8',
       reporter: ['text'],
       include: ['src/lib/**'],
-      thresholds: { statements: 92, branches: 91, functions: 97, lines: 96 },
+      thresholds: { statements: 95, branches: 94, functions: 100, lines: 99 },
     },
     environment: 'jsdom',
     globals: true,
