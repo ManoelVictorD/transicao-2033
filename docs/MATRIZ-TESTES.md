@@ -27,9 +27,9 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 | Secret scan | evidência | Gitleaks + TruffleHog bloqueantes (A1/A42/A51) |
 | Fuzz | evidência | fuzz de parsers/entradas no CI (A46) |
 | Pentest | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
-| Mutação | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
+| Mutação | evidência | Stryker 10.1.1 em src/lib/engine.ts (workflow mutacao.yml semanal, `npm run test:mutation`, break 40 ratchet) |
 | Property-based | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
-| Snapshot | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
+| Snapshot | evidência | snapshot estrutural da página na suíte (tests/__snapshots__) |
 | Compatibilidade | evidência | matriz de versões no CI |
 | Dispositivo | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
 | Responsivo | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
@@ -48,3 +48,13 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 | Firmware/HIL | N/A | sem firmware/hardware |
 
 GAPs abertos nesta data: Pentest, Mutação, Property-based, Snapshot, Dispositivo, Responsivo, Offline/PWA, Migração/dados, i18n.
+
+
+## Elevação onda 1 — 16/12/2026
+
+- Coverage: @vitest/coverage-v8 5.1.2, medido statements/branches/functions/lines
+  95,7/94,2/100/99,5 em src/lib, thresholds ratchet (92, 91, 97, 96) no vitest.config;
+  CI roda `npm run test:coverage`.
+- innerHTML/monolito/frescor conforme relatório da onda; guarda anti-innerHTML na suíte.
+- Restante honesto: screenshot visual, pentest, dispositivo, responsivo, i18n
+  e demais GAPs seguem abertos com dono/prazo.
