@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import GraficoCaixa from './GraficoCaixa';
 import { AvisoContador, CartaoOpcao } from './componentes';
 import {
@@ -37,6 +37,7 @@ const DECISOES_INICIAIS: Decisoes = {
 };
 
 export default function App() {
+  useEffect(() => { document.getElementById('carregando-inicial')?.remove(); }, []);
   const [aba, setAba] = useState<Aba>('jogar');
   const [dados, setDados] = useState<DadosReforma>(DADOS_PADRAO);
   const [estado, setEstado] = useState<Estado | null>(null);
@@ -161,7 +162,7 @@ export default function App() {
               100% local · sem conta
             </span>
           </div>
-          <nav aria-label="Seções do jogo" className="mt-6 flex flex-wrap gap-2">
+          <nav role="tablist" aria-label="Seções do jogo" className="mt-6 flex flex-wrap gap-2">
             {abas.map((a) => (
               <button
                 key={a.id}
