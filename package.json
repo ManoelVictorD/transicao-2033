@@ -18,7 +18,9 @@
     "console-check": "node scripts/console-check.mjs",
     "fuzz": "vitest run tests/fuzz.test.ts",
     "test:coverage": "vitest run --coverage",
-    "test:mutation": "stryker run"
+    "test:mutation": "stryker run",
+    "teclado-check": "node scripts/teclado-check.mjs",
+    "format-check": "node scripts/format-check.mjs"
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.3.1",
