@@ -12,6 +12,10 @@ mede margem, caixa e conformidade.
 > são dados versionados e editáveis (podem mudar por lei ou resolução) e o modelo é
 > simplificado de propósito. Para decidir na sua empresa, **confirme com o seu contador**.
 
+## Captura de tela
+
+![Captura de tela da interface do projeto](tests/visual-baselines/desktop.png)
+
 ## A dor
 
 A transição é sete anos de decisões caras — e ninguém treina para ela. A escolha do Simples
