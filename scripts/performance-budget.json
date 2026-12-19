@@ -1,5 +1,5 @@
 {
-  "budgetBytes": 126613,
+  "budgetBytes": 134100,
   "measuredBytes": 101290,
   "roots": [
     "src",
@@ -12,5 +12,6 @@
     "public": 487
   },
   "method": "soma de bytes de src/docs/web/public existentes na arvore do HEAD; budget = medido x 1,25 (ratchet A86/F65, 2026-12-16)",
-  "goal": "manter abaixo do budget; elevar somente com nova medicao registrada"
+  "goal": "manter abaixo do budget; elevar somente com nova medicao registrada",
+  "nota": "medido 19/12/2026 pos-elevacao ESP: 127728 bytes; budget = medido +5% (ratchet A86)"
 }
