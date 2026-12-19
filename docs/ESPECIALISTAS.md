@@ -72,3 +72,23 @@ divergência resolve-se por evidência da disciplina, nunca por média.
   vocabulário geométrico onde há gráfico/radar, sem dependência nova.
 - Watchlist sem licença (edge-ai-for-beginners, Qwen-SVG) NÃO usada
   como referência aprovada.
+
+## Fechamento auditoria recorrente 04:40 — 2026-12-19 (Frente C)
+
+HEAD base (relido ao vivo antes da correção): `ccf0fbef29b0cdf77f989a83c57470e1d70761b7`.
+
+Correção: CodeQL #8 `js/file-system-race` em `scripts/format-check.mjs`: fim do stat por caminho seguido de leitura por caminho; tipo pelo Dirent (`readdirSync` com `withFileTypes`) e conteúdo lido pelo descritor aberto (`openSync` com `O_NOFOLLOW` + `fstatSync(fd)` + `readFileSync(fd)`), symlink não seguido. Regressão nova `tests/codeql-race-format-check.test.ts` (guarda estrutural + execução real: limpo passa, espaço final reprova, symlink ignorado).
+
+Evidência: `npm test` 75/75 (13 arquivos, incluindo os 2 novos), `tsc --noEmit` limpo e `node scripts/format-check.mjs` com `format ok: 56 arquivos`, tudo local nesta passada sobre o HEAD base.
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-01 Design/personalidade | PASSA | Interface inalterada neste diff; identidade do fechamento anterior mantida. |
+| AUD-02 Layout visual | PASSA | Sem mudança visual; baselines/QA existentes mantidos. |
+| AUD-03 UX/responsivo | PASSA | Fluxo inalterado; suíte verde nesta passada. |
+| AUD-04 Acessibilidade/performance | PASSA | Budgets/gates intactos, sem enfraquecimento. |
+| AUD-05 Front-end/console | PASSA | Sem log novo do dado corrigido; suíte verde. |
+| AUD-06 Back-end/dados/segurança | PASSA | Correção CodeQL sem supressão/dispensa, com regressão real. |
+| AUD-07 Full stack | PASSA | Caminho completo exercitado pela suíte nesta passada. |
+| AUD-08 Arsenal aplicado | PASSA | Padrão seguro aplicado e travado por teste. |
+| AUD-09 Cético | PASSA | Diff conferido contra o alerta; nada suprimido nem enfraquecido. |
