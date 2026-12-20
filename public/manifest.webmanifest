@@ -26,5 +26,62 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "Jogar agora",
+      "short_name": "Jogar",
+      "description": "Começar a travessia até 2033",
+      "url": "./#jogar",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Linha do tempo",
+      "short_name": "Linha do tempo",
+      "description": "Ver a linha do tempo da transição",
+      "url": "./#linha-do-tempo",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Dados e fontes",
+      "short_name": "Dados",
+      "description": "Ver os dados versionados e as fontes",
+      "url": "./#dados",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "screenshots/desktop.png",
+      "sizes": "1440x900",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Tela inicial do jogo em computador"
+    },
+    {
+      "src": "screenshots/celular.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Tela inicial do jogo em celular"
+    }
   ]
 }

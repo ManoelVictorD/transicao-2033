@@ -27,6 +27,15 @@ import { armazenamentoLocal, carregarRecordes, salvarRecorde, type Recorde } fro
 
 type Aba = 'jogar' | 'linha-do-tempo' | 'dados' | 'recordes';
 
+const ABAS_ID: Aba[] = ['jogar', 'linha-do-tempo', 'dados', 'recordes'];
+
+// Deep link por hash (ESP-07/A125): o atalho do app instalado abre
+// direto na aba certa; hash desconhecido cai em Jogar.
+function abaDoHash(): Aba {
+  const id = window.location.hash.replace('#', '');
+  return ABAS_ID.some((item) => item === id) ? (id as Aba) : 'jogar';
+}
+
 const DECISOES_INICIAIS: Decisoes = {
   regime: 'das',
   reprecoPct: 0,
@@ -38,7 +47,12 @@ const DECISOES_INICIAIS: Decisoes = {
 
 export default function App() {
   useEffect(() => { document.getElementById('carregando-inicial')?.remove(); }, []);
-  const [aba, setAba] = useState<Aba>('jogar');
+  const [aba, setAba] = useState<Aba>(() => abaDoHash());
+  useEffect(() => {
+    const aoMudarHash = () => setAba(abaDoHash());
+    window.addEventListener('hashchange', aoMudarHash);
+    return () => window.removeEventListener('hashchange', aoMudarHash);
+  }, []);
   const [dados, setDados] = useState<DadosReforma>(DADOS_PADRAO);
   const [estado, setEstado] = useState<Estado | null>(null);
   const [decisoes, setDecisoes] = useState<Decisoes>(DECISOES_INICIAIS);

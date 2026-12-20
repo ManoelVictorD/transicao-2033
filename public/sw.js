@@ -1,6 +1,6 @@
 // Service worker versionado (ESP-07): cache-first so do proprio
 // dominio, nunca API/nao-GET/cross-origin. Atualizacao: bump da versao.
-const CACHE = 'transicao-2033-v1';
+const CACHE = 'transicao-2033-v2';
 const PRECACHE = ['./', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png'];
 self.addEventListener('install', (e) => {
