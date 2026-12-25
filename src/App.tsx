@@ -121,7 +121,7 @@ export default function App() {
     const validado = validarDados(candidato);
     if (validado) {
       setDados(validado);
-      setMensagemDados('Alíquota atualizada — a simulação já usa o novo dado.');
+      setMensagemDados('Alíquota atualizada, a simulação já usa o novo dado.');
     } else {
       setMensagemDados('Valor fora da faixa aceita (0 a 60%). Nada foi alterado.');
     }
@@ -169,7 +169,7 @@ export default function App() {
               <p className="mt-3 max-w-2xl text-papel-100">
                 Sete anos de decisões caras, um semestre de cada vez: Simples ou regime regular,
                 preço, fornecedor pelo crédito, split payment e caixa. Chegue a 2033 com margem,
-                caixa e conformidade — ou quebre no caminho.
+                caixa e conformidade, ou quebre no caminho.
               </p>
             </div>
             <span className="carimbo px-3 py-2 font-mono text-sm font-semibold text-verde-100">
@@ -367,7 +367,7 @@ export default function App() {
                       <CartaoOpcao
                         nome="Regime DAS"
                         titulo="Dentro do DAS (Simples)"
-                        descricao={`Guia única de ${formatarPct(perfil.dasPct)} da receita, sem crédito nas compras — e o cliente empresa credita pouco.`}
+                        descricao={`Guia única de ${formatarPct(perfil.dasPct)} da receita, sem crédito nas compras, e o cliente empresa credita pouco.`}
                         selecionado={decisoes.regime === 'das'}
                         aoSelecionar={() => setDecisoes({ ...decisoes, regime: 'das' })}
                       />
@@ -436,7 +436,7 @@ export default function App() {
                         <CartaoOpcao
                           nome="Esperar o split"
                           titulo="Esperar"
-                          descricao="O imposto fica no caixa até o vencimento e rende o float — enquanto der."
+                          descricao="O imposto fica no caixa até o vencimento e rende o float, enquanto der."
                           selecionado={decisoes.split === 'esperar'}
                           aoSelecionar={() => setDecisoes({ ...decisoes, split: 'esperar' })}
                         />
@@ -463,7 +463,7 @@ export default function App() {
                         <CartaoOpcao
                           nome="Distribuir"
                           titulo="Distribuir aos sócios"
-                          descricao="Metade do lucro do semestre sai do caixa — e conta no seu patrimônio final."
+                          descricao="Metade do lucro do semestre sai do caixa, e conta no seu patrimônio final."
                           selecionado={decisoes.caixa === 'distribuir'}
                           aoSelecionar={() => setDecisoes({ ...decisoes, caixa: 'distribuir' })}
                         />
@@ -555,7 +555,7 @@ export default function App() {
                   </div>
                 ) : (
                   <p className="mt-5 font-semibold text-verde-700">
-                    Recorde salvo neste aparelho — veja na aba Recordes.
+                    Recorde salvo neste aparelho, veja na aba Recordes.
                   </p>
                 )}
                 {recordeNaoPersistiu && (
@@ -582,7 +582,7 @@ export default function App() {
             <h2 className="font-display text-2xl font-black">A travessia, ano a ano</h2>
             <p className="mt-1 max-w-3xl text-tinta-900/80">
               O Brasil troca cinco tributos sobre o consumo (PIS, Cofins, IPI, ICMS e ISS) por um
-              IVA dual — CBS federal e IBS de estados e municípios — cobrado no destino, com
+              IVA dual, CBS federal e IBS de estados e municípios, cobrado no destino, com
               crédito amplo na cadeia. A transição vai de 2027 a 2033.
             </p>
             <ol className="mt-5 space-y-3">
@@ -615,7 +615,7 @@ export default function App() {
                 <h3 className="font-display font-black">Crédito amplo</h3>
                 <p className="mt-1 text-sm">
                   O imposto pago na compra vira crédito para quem compra. Folha de pagamento não
-                  gera crédito — por isso serviços sentem mais.
+                  gera crédito, por isso serviços sentem mais.
                 </p>
               </article>
               <article className="rounded-xl bg-papel-50 p-4">
@@ -642,7 +642,7 @@ export default function App() {
               <h2 className="font-display text-2xl font-black">Dados versionados e editáveis</h2>
               <p className="mt-1 max-w-3xl text-tinta-900/80">
                 Nenhuma alíquota é fixa no código: o motor recebe este conjunto como parâmetro.
-                Edite os valores, exporte ou importe o JSON — quando a regra oficial mudar, o
+                Edite os valores, exporte ou importe o JSON, quando a regra oficial mudar, o
                 jogo muda junto. Versão atual: <strong>{dados.versao}</strong> ({dados.atualizadoEm}).
               </p>
               <p className="mt-2 max-w-3xl text-sm text-tinta-900/75">Fonte: {dados.fonte}</p>
@@ -717,7 +717,7 @@ export default function App() {
                   maxLength={MAX_IMPORTACAO_CARACTERES}
                   onChange={(e) => setImportacao(e.target.value)}
                   rows={10}
-                  placeholder='Cole aqui um JSON no mesmo formato (anos 2027–2033, alíquotas de 0 a 60%, até 100 mil caracteres).'
+                  placeholder='Cole aqui um JSON no mesmo formato (anos 2027 a 2033, alíquotas de 0 a 60%, até 100 mil caracteres).'
                   className="mt-2 w-full rounded-lg border-2 border-papel-300 p-3 font-mono text-xs"
                 />
                 <div className="mt-3 flex flex-wrap gap-2">
@@ -781,12 +781,12 @@ export default function App() {
       <footer className="border-t-2 border-papel-300 py-6">
         <div className="mx-auto max-w-6xl space-y-2 px-4 text-sm text-tinta-900/75">
           <p>
-            Transição 2033 — jogo de gestão da reforma tributária brasileira, em pt-BR. Código
+            Transição 2033, jogo de gestão da reforma tributária brasileira, em pt-BR. Código
             aberto (MIT), 100% local: nenhum dado sai do seu aparelho.
           </p>
           <p>
             Segurança da informação e Cybersecurity fazem parte do projeto: CSP restritiva, sem
-            rastreadores, sem requisições a terceiros. Simulador informativo — confirme com o seu
+            rastreadores, sem requisições a terceiros. Simulador informativo, confirme com o seu
             contador antes de qualquer decisão fiscal.
           </p>
         </div>

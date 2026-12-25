@@ -196,13 +196,13 @@ export function simularSemestre(
   const splitDisponivel = semestre >= dados.splitDesdeSemestre;
   if (decisoes.split === 'aderir' && splitDisponivel) {
     conformidade += 2;
-    notas.push('Split aderido: o imposto sai na liquidação — caixa previsível, sem float.');
+    notas.push('Split aderido: o imposto sai na liquidação, caixa previsível, sem float.');
   } else if (decisoes.split === 'aderir' && !splitDisponivel) {
     notas.push('Split ainda não disponível neste semestre: a adesão vale quando ele abrir.');
   } else {
     floatCentavos = Math.round(tributo * 0.02);
     conformidade -= 1;
-    notas.push('Sem split: o imposto fica no caixa até o vencimento e rende o float — por enquanto.');
+    notas.push('Sem split: o imposto fica no caixa até o vencimento e rende o float, por enquanto.');
   }
 
   let lucro = receita - insumos - folha - fixos - tributo + floatCentavos;

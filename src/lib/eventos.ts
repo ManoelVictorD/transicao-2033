@@ -27,7 +27,7 @@ export const EVENTOS: Evento[] = [
   {
     titulo: 'A primeira nota com CBS',
     texto:
-      'Janeiro de 2027: a nota fiscal agora carrega os grupos de IBS e CBS, com CST e cClassTrib. O sistema rejeita nota sem o grupo — e o cliente está esperando na porta.',
+      'Janeiro de 2027: a nota fiscal agora carrega os grupos de IBS e CBS, com CST e cClassTrib. O sistema rejeita nota sem o grupo, e o cliente está esperando na porta.',
     opcoes: [
       {
         rotulo: 'Parar e acertar o cadastro com o contador',
@@ -41,7 +41,7 @@ export const EVENTOS: Evento[] = [
         caixaCentavos: 0,
         conformidadeDelta: -8,
         receitaDelta: 0,
-        explicacao: 'Nota rejeitada é operação parada — e o histórico de rejeições fica registrado.',
+        explicacao: 'Nota rejeitada é operação parada, e o histórico de rejeições fica registrado.',
       },
     ],
   },
@@ -58,7 +58,7 @@ export const EVENTOS: Evento[] = [
         explicacao: 'Cliente PJ não compra só preço: compra preço menos crédito. Quem explica a conta, fica.',
       },
       {
-        rotulo: 'Ignorar — preço é preço',
+        rotulo: 'Ignorar, preço é preço',
         caixaCentavos: 0,
         conformidadeDelta: 0,
         receitaDelta: -0.03,
@@ -76,14 +76,14 @@ export const EVENTOS: Evento[] = [
         caixaCentavos: -300_000,
         conformidadeDelta: 5,
         receitaDelta: 0,
-        explicacao: 'A decisão certa depende de quem compra de você e da sua margem — não da menor alíquota no papel.',
+        explicacao: 'A decisão certa depende de quem compra de você e da sua margem, não da menor alíquota no papel.',
       },
       {
         rotulo: 'Deixar como está, sem conta',
         caixaCentavos: 0,
         conformidadeDelta: -4,
         receitaDelta: 0,
-        explicacao: 'Sem conta, a escolha é no escuro — e o preço do erro dura o semestre inteiro.',
+        explicacao: 'Sem conta, a escolha é no escuro, e o preço do erro dura o semestre inteiro.',
       },
     ],
   },
@@ -104,14 +104,14 @@ export const EVENTOS: Evento[] = [
         caixaCentavos: 150_000,
         conformidadeDelta: -3,
         receitaDelta: 0,
-        explicacao: 'O fôlego do imposto no caixa continua — até o dia em que ele some de uma vez.',
+        explicacao: 'O fôlego do imposto no caixa continua, até o dia em que ele some de uma vez.',
       },
     ],
   },
   {
     titulo: 'Fornecedor novo, preço bom demais',
     texto:
-      'Um fornecedor desconhecido oferece 15% abaixo do mercado, "sem burocracia". Sem nota completa, não há crédito — e a cadeia inteira fica exposta.',
+      'Um fornecedor desconhecido oferece 15% abaixo do mercado, "sem burocracia". Sem nota completa, não há crédito, e a cadeia inteira fica exposta.',
     opcoes: [
       {
         rotulo: 'Exigir nota completa ou recusar',
@@ -139,14 +139,14 @@ export const EVENTOS: Evento[] = [
         caixaCentavos: -800_000,
         conformidadeDelta: 7,
         receitaDelta: 0.01,
-        explicacao: 'Sistema atualizado transforma obrigação em rotina — e a apuração assistida confere por você.',
+        explicacao: 'Sistema atualizado transforma obrigação em rotina, e a apuração assistida confere por você.',
       },
       {
         rotulo: 'Segurar na planilha mais um ano',
         caixaCentavos: 0,
         conformidadeDelta: -6,
         receitaDelta: 0,
-        explicacao: 'Planilha não rejeita nota, mas também não avisa o erro — quem avisa é a fiscalização.',
+        explicacao: 'Planilha não rejeita nota, mas também não avisa o erro, quem avisa é a fiscalização.',
       },
     ],
   },
@@ -181,7 +181,7 @@ export const EVENTOS: Evento[] = [
         caixaCentavos: -400_000,
         conformidadeDelta: 6,
         receitaDelta: 0,
-        explicacao: 'Quem guarda documento e apuração responde em dias — e sai da malha.',
+        explicacao: 'Quem guarda documento e apuração responde em dias, e sai da malha.',
       },
       {
         rotulo: 'Ganhar tempo e responder depois',
@@ -195,7 +195,7 @@ export const EVENTOS: Evento[] = [
   {
     titulo: 'Concorrente baixa o preço',
     texto:
-      'Um concorrente que migrou cedo para o regime regular baixou o preço para cliente PJ — ele usa o crédito cheio como arma comercial.',
+      'Um concorrente que migrou cedo para o regime regular baixou o preço para cliente PJ, ele usa o crédito cheio como arma comercial.',
     opcoes: [
       {
         rotulo: 'Responder com preço líquido de crédito',
@@ -244,14 +244,14 @@ export const EVENTOS: Evento[] = [
         caixaCentavos: -200_000,
         conformidadeDelta: 5,
         receitaDelta: 0,
-        explicacao: 'Quem simula com dado editável decide em horas quando a regra muda — não em meses.',
+        explicacao: 'Quem simula com dado editável decide em horas quando a regra muda, não em meses.',
       },
       {
         rotulo: 'Esperar a definição oficial',
         caixaCentavos: 0,
         conformidadeDelta: -3,
         receitaDelta: 0,
-        explicacao: 'Esperar é uma decisão — e ela também tem preço quando o prazo aperta.',
+        explicacao: 'Esperar é uma decisão, e ela também tem preço quando o prazo aperta.',
       },
     ],
   },
@@ -279,7 +279,7 @@ export const EVENTOS: Evento[] = [
   {
     titulo: 'A reta final do modelo antigo',
     texto:
-      'ICMS e ISS em 60%, IBS em 40%. Saldos de crédito do modelo antigo precisam de destino — quem não mapeia, perde o saldo na virada.',
+      'ICMS e ISS em 60%, IBS em 40%. Saldos de crédito do modelo antigo precisam de destino, quem não mapeia, perde o saldo na virada.',
     opcoes: [
       {
         rotulo: 'Mapear saldos e planejar a virada',
@@ -293,7 +293,7 @@ export const EVENTOS: Evento[] = [
         caixaCentavos: -600_000,
         conformidadeDelta: -4,
         receitaDelta: 0,
-        explicacao: 'Na virada, todo mundo resolve ao mesmo tempo — e o prazo não espera.',
+        explicacao: 'Na virada, todo mundo resolve ao mesmo tempo, e o prazo não espera.',
       },
     ],
   },
@@ -314,7 +314,7 @@ export const EVENTOS: Evento[] = [
         caixaCentavos: 0,
         conformidadeDelta: -2,
         receitaDelta: 0,
-        explicacao: 'O modelo simplificou — mas só para quem acompanhou a travessia.',
+        explicacao: 'O modelo simplificou, mas só para quem acompanhou a travessia.',
       },
     ],
   },

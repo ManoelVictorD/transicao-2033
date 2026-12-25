@@ -100,7 +100,7 @@ export const PERFIS: Perfil[] = [
     id: 'servicos',
     nome: 'Serviços',
     descricao:
-      'Prestadora cuja maior despesa é gente — e salário não gera crédito de IBS/CBS. É o perfil que a reforma aperta mais.',
+      'Prestadora cuja maior despesa é gente, e salário não gera crédito de IBS/CBS. É o perfil que a reforma aperta mais.',
     receitaSemestreCentavos: 60_000_000,
     caixaInicialCentavos: 9_000_000,
     insumoPct: 12,
@@ -115,7 +115,7 @@ export const PERFIS: Perfil[] = [
     id: 'industria',
     nome: 'Indústria',
     descricao:
-      'Fábrica que compra matéria-prima, energia e frete — cadeia longa, crédito em cada etapa, cliente quase todo empresa.',
+      'Fábrica que compra matéria-prima, energia e frete, cadeia longa, crédito em cada etapa, cliente quase todo empresa.',
     receitaSemestreCentavos: 140_000_000,
     caixaInicialCentavos: 20_000_000,
     insumoPct: 52,
@@ -158,7 +158,7 @@ export const FORNECEDORES: Fornecedor[] = [
   {
     id: 'simples',
     nome: 'Fornecedor do Simples (DAS)',
-    descricao: '3% mais barato, mas o crédito que ele transfere é só o valor pago no Simples — crédito parcial.',
+    descricao: '3% mais barato, mas o crédito que ele transfere é só o valor pago no Simples, crédito parcial.',
     fatorPreco: 0.97,
     creditoPct: 0.35,
     conformidadeDelta: 0,
@@ -166,7 +166,7 @@ export const FORNECEDORES: Fornecedor[] = [
   {
     id: 'sem-nota',
     nome: 'Fornecedor sem nota',
-    descricao: '14% mais barato e nenhum crédito — e a fiscalização adora esse rastro. Conformidade despenca.',
+    descricao: '14% mais barato e nenhum crédito, e a fiscalização adora esse rastro. Conformidade despenca.',
     fatorPreco: 0.86,
     creditoPct: 0,
     conformidadeDelta: -9,
