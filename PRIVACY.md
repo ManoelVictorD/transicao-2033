@@ -24,3 +24,14 @@
   SECURITY.md; encarregado/DPO responde por esse canal.
 - IA Aplicada: quando houver modelo/IA, a interface declara uso,
   limites e revisão humana para decisão sobre pessoa.
+
+## Dano por tratamento de dado pessoal (LGPD, art. 42), fronteira de 2027-01-01
+
+A partida vive no navegador de quem joga e não há controlador nem
+operador tratando dado pessoal neste produto: ninguém recebe nome,
+documento ou dado da empresa do jogador. Sem tratamento por terceiro,
+o dever de reparar do art. 42 não tem sujeito neste desenho, e o
+registro é N/A por superfície inexistente, não dispensa. Se um dia
+houver placar com identificação, o mapa de responsabilidade por
+operação nasce antes da coleta, com canal de atendimento a dano e
+prova preservada.

@@ -92,3 +92,19 @@ Evidência: `npm test` 75/75 (13 arquivos, incluindo os 2 novos), `tsc --noEmit`
 | AUD-07 Full stack | PASSA | Caminho completo exercitado pela suíte nesta passada. |
 | AUD-08 Arsenal aplicado | PASSA | Padrão seguro aplicado e travado por teste. |
 | AUD-09 Cético | PASSA | Diff conferido contra o alerta; nada suprimido nem enfraquecido. |
+
+## Passada ESP-08 a ESP-14 de 2027-01-01 (A204)
+
+Passada de 2027-01-01 sobre o jogo de gestão da transição tributária 2027 a 2033, com 14 semestres e perfil de comércio, serviços ou indústria. Base a747f0862a31c, relida no remoto antes do push. Cada disciplina abaixo foi conferida no código, não presumida pelo tipo do projeto.
+
+| Disciplina | Veredito | Evidência |
+| --- | --- | --- |
+| ESP-08 desktop | N/A | busca por Electron, BrowserWindow e webviewTag no código: só menção em script de lint de design, nenhum app desktop |
+| ESP-09 IoT | N/A | busca por firmware, ESP32, MQTT e Arduino: sem resultado no fonte, jogo roda no navegador |
+| ESP-10 cloud e SRE | N/A | 0 processos residentes, partida no navegador, decisão e gatilho em docs/SLO.md |
+| ESP-11 ofensiva | N/A | sem conta, sem senha e sem recuperação de pessoa; perfil é da empresa fictícia do jogo |
+| ESP-12 defensiva e AppSec | PASSA | docs/REVISAO-DESENHO-SEGURANCA.md, PW.2 sobre validarDecisoes e estado salvo |
+| ESP-13 privacidade e LGPD | N/A | sem controlador nem operador, fronteira em PRIVACY.md |
+| ESP-14 QA | PASSA | teste de ramificações de validarDecisoes, todos os destinos de recusa e aceitação |
+
+Decisão exercitada no ESP-14: validarDecisoes em src/lib/engine.ts, a porta que aceita ou recusa a jogada vinda da interface. Cobertura de ramificações mede alcance do teste, nunca prova de correção nem de requisito presente; ramificação não exercitada desta decisão: nenhuma conhecida após a passada.
